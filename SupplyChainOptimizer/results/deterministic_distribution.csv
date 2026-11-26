@@ -1,0 +1,6 @@
+warehouse_id,region_id,quantity
+W1,R1,500.0
+W1,R2,700.0
+W1,R3,400.0
+W2,R4,600.0
+W2,R5,800.0

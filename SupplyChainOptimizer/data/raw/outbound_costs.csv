@@ -1,0 +1,11 @@
+warehouse_id,region_id,transport_cost
+W1,R1,5
+W1,R2,8
+W1,R3,6
+W1,R4,12
+W1,R5,15
+W2,R1,12
+W2,R2,7
+W2,R3,10
+W2,R4,6
+W2,R5,5

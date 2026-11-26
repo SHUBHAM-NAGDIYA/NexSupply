@@ -1,0 +1,4 @@
+supplier_id,capacity,unit_cost,failure_probability
+S1,1200,100,0.05
+S2,1000,105,0.08
+S3,1500,98,0.12

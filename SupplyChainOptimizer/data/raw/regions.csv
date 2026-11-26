@@ -1,0 +1,6 @@
+region_id,expected_demand,shortage_penalty
+R1,500,250
+R2,700,250
+R3,400,300
+R4,600,250
+R5,800,300

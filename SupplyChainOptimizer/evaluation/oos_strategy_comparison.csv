@@ -1,0 +1,3 @@
+strategy,scenario_count,expected_total_cost,average_scenario_service_pct,aggregate_service_pct,average_shortage,maximum_shortage,zero_shortage_scenarios,var_95,cvar_95,worst_scenario_cost,cvar_tail_scenario_count
+Regular network (deterministic/stochastic decisions),1000,495116.12665,92.4679359075987,91.98829749829173,241.532,3244.0,685,693251.76,769558.704,1080806.0,50
+Recovery network,1000,476137.71618696913,99.6861080480204,99.64994149664098,10.553353724165948,1744.0,940,603000.9999999999,659820.1345114326,939551.0,50

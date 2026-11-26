@@ -1,0 +1,7 @@
+supplier_id,warehouse_id,transport_cost
+S1,W1,8
+S1,W2,12
+S2,W1,10
+S2,W2,7
+S3,W1,6
+S3,W2,9

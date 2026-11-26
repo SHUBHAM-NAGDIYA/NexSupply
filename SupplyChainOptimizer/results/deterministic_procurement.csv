@@ -1,0 +1,5 @@
+supplier_id,warehouse_id,quantity
+S1,W1,1200.0
+S2,W2,300.0
+S3,W1,400.0
+S3,W2,1100.0
