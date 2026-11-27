@@ -67,13 +67,11 @@ The modeled network contains:
 - Supplier, warehouse and route disruptions are represented through availability indicators.
 - Cost uncertainty is represented using the following discrete multipliers:
 
----------------------------------
 | Cost multiplier | Probability |
----------------------------------
+|---|---|
 |      1.00       |    0.70     |
 |      1.05       |    0.20     |
 |      1.15       |    0.10     |
----------------------------------
 
 ### 3.2 Out-of-sample scenarios
 
@@ -112,25 +110,21 @@ The test scenarios are not used to select the original training decisions.
 The recovery model includes an emergency supplier and an optional backup warehouse.
 
 ### 5.1 Emergency supplier
--------------------------------------------------
 | Parameter                       | Value       |
--------------------------------------------------
+|---|---|
 | Emergency capacity per scenario | 1,500 units |
 | Emergency supply unit cost      | 150         |
 | Emergency activation cost       | 10,000      |
--------------------------------------------------
 
 The emergency supplier capacity is shared across deliveries to regular warehouses and the backup warehouse.
 
 ### 5.2 Backup warehouse
-----------------------------------------------------
 |              Parameter            |      Value   |
-----------------------------------------------------
+|---|---|
 | Backup capacity per scenario      | 3,000 units |
 | Backup activation cost            | 15,000      |
 | Regular supplier inbound cost     | 10 per unit |
 | Backup handling and delivery cost | 20 per unit |
----------------------------------------------------
 
 The backup warehouse is available in every scenario but is activated only when selected by the optimization model.
 

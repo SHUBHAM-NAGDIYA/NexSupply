@@ -30,14 +30,12 @@ The objective is to minimize the sum of strategic costs and expected operational
 This is a two-stage stochastic optimization problem.
 
 # 2. Sets and Indices
--------------------------------------------------------
 | Symbol |      Description            | Initial size |
-|-----------------------------------------------------|
+|---|---|---|
 | (I)    | Set of suppliers            |      3       |
 | (J)    | Set of warehouses           |      2       |
 | (K)    | Set of customer regions     |      5       |
 | (S)    | Set of disruption scenarios |      4       |
--------------------------------------------------------
 
 Indices:
 - \(i \in I\): supplier.
@@ -50,44 +48,36 @@ Indices:
 All monetary parameters must use the same currency. Quantities are measured in product units.
 
 ## 3.1 Supplier parameters
---------------------------------------------------------------------------------
 | Symbol       | Description                                    | Unit         |
-|------------------------------------------------------------------------------|
+|---|---|---|
 | (U_i)      | Maximum capacity available from supplier \(i\)   | Units        |
 | (G_i)      | Capacity reservation cost                        | Currency/unit|
 | (C_i)      | Procurement cost                                 | Currency/unit|
---------------------------------------------------------------------------------
 
 ## 3.2 Warehouse parameters
---------------------------------------------------------------
 | Symbol  | Description                    | Unit            |
-|------------------------------------------------------------|
+|---|---|---|
 | (W_j) | Maximum warehouse throughput   | Units             |
 | (F_j) | Fixed warehouse operating cost | Currency/period   |
 | (O_j) | Warehouse processing cost      | Currency/unit     |
---------------------------------------------------------------
 
 ## 3.3 Transportation parameters
------------------------------------------------------------------------------------------------
 |   Symbol    |             Description                                       |      Unit     |
-|---------------------------------------------------------------------------------------------|
+|---|---|---|
 | (T_{ij})    | Supplier-to-warehouse transportation cost                     | Currency/unit |
 | (D_{jk})    | Warehouse-to-region transportation cost                       | Currency/unit |
 | (L_{ijs})   | Available capacity on inbound lane \(i,j\) in scenario \(s\)  | Units         |
 | (H_{jks})   | Available capacity on outbound lane \(j,k\) in scenario \(s\) | Units         |
------------------------------------------------------------------------------------------------
 
 ## 3.4 Demand and disruption parameters
--------------------------------------------------------------------
 | Symbol      |             Description                           |
-|-----------------------------------------------------------------|
+|---|---|
 | (d_{ks})    | Demand in region \(k\) under scenario \(s\)       |
 | (p_s)       | Probability of scenario \(s\)                     |
 | (a_{is})    | Supplier availability factor under scenario \(s\) |
 | (e_{ijs})   | Inbound route availability under scenario \(s\)   |
 | (b_{jks})   | Outbound route availability under scenario \(s\)  |
 | (R_k)       | Penalty for unmet demand in region \(k\)          |
--------------------------------------------------------------------
 Availability parameters are binary in Version 1:
 
 - 1 = Available.
@@ -112,12 +102,10 @@ Decision variables are divided into two stages.
 ## 4.1 First-stage variables
 
 These decisions are made before the scenario is known.
----------------------------------------------------------------------------
 | Variable |                    Description                 | Domain      |
-|-------------------------------------------------------------------------|
+|---|---|---|
 | (y_j)    | 1 if warehouse (j) is opened; otherwise 0      | Binary      |
 | (h_i)    | Supplier capacity reserved from supplier (i)   | Nonnegative |
----------------------------------------------------------------------------
 Supplier reservation must respect:
 
 \[
@@ -127,13 +115,11 @@ Supplier reservation must respect:
 ## 4.2 Second-stage variables
 
 These decisions are made after scenario \(s\) is observed.
------------------------------------------------------------------------------------------------------------
 | Variable    |                       Description                                           |    Domain   |
-|---------------------------------------------------------------------------------------------------------|
+|---|---|---|
 | (q_{ijs})   | Quantity purchased and transported from supplier (i) to warehouse (j)       | Nonnegative |
 | (r_{jks})   | Quantity shipped from warehouse (j) to region (k)                           | Nonnegative |
 | (u_{ks})    | Unmet demand in region (k)                                                  | Nonnegative |
------------------------------------------------------------------------------------------------------------
 
 All second-stage variables are scenario-dependent.
 
@@ -328,29 +314,25 @@ q_{ijs},\ r_{jks},\ u_{ks}
 These decisions can change depending on the scenario.
 
 For example:
-----------------------------------------------------------------------------
 |          Decision            |   Normal scenario      | Supplier failure |
-|--------------------------------------------------------------------------|
+|---|---|---|
 | Warehouse opening            |      Same              | Same             |
 | Reserved supplier capacity   |      Same              | Same             |
 | Actual supplier purchases    |      Normal            | Adjusted         |
 | Warehouse shipments          |      Normal            | Adjusted         |
 | Unmet demand                 |      May be low        | May increase     |
-----------------------------------------------------------------------------
 
 The first-stage variables are shared across scenarios. This is the non-anticipativity requirement.
 
 Because we define a single set of first-stage variables outside the scenario index, this requirement is enforced directly in the formulation.
 
 # 8. Initial Scenario Definitions
-------------------------------------------------------------------------------------------------------------
 | Scenario   |         Description                         |      Supplier availability        |   Demand  |
-|----------------------------------------------------------------------------------------------------------|
+|---|---|---|---|
 |   S1       |         Normal operation                    | All available                     | Normal    |
 |   S2       |         Supplier disruption                 | One supplier unavailable          | Normal    |
 |   S3       |         Demand surge                        | All available                     | Increased |
 |   S4       |         Combined disruption                 | One supplier unavailable          | Increased |
-------------------------------------------------------------------------------------------------------------
 
 Transportation availability and capacity can also vary by scenario.
 

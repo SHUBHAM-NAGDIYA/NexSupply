@@ -66,9 +66,8 @@ How should GDC design and operate its supply-chain network to minimize expected 
 ## 4. Scope of the Initial System
 
 The initial version will use a deliberately small network so that the mathematical model can be validated before scaling.
---------------------------------------------------------
 | Component                   |     Initial scope      |
-|------------------------------------------------------|
+|---|---|
 | Suppliers                   | 3                      |
 | Warehouses                  | 2                      |
 | Customer regions            | 5                      |
@@ -81,7 +80,6 @@ The initial version will use a deliberately small network so that the mathematic
 | Transportation availability | Scenario-dependent     |
 | Inventory                   | No carryover initially |
 | Shortage                    | Allowed with a penalty |
---------------------------------------------------------
 
 ### Initial disruption scenarios
 
@@ -131,9 +129,8 @@ The optimization system must respect the following operational constraints:
 
 The project will evaluate the network using the following measures.
 
------------------------------------------------------------------------------------------------------------------------------------------------------------
 |    KPI                  |                            Definition                                                        |      Business interpretation   |
-|---------------------------------------------------------------------------------------------------------------------------------------------------------|
+|---|---|---|
 | Total cost              | Fixed + reservation + procurement + transportation + processing + shortage costs             | Overall financial performance  |
 | Expected total cost     | Probability-weighted cost across scenarios                                                   | Expected operating expenditure |
 | Demand fulfillment rate | Fulfilled demand / Total demand                                                              | Customer service performance   |
@@ -141,7 +138,6 @@ The project will evaluate the network using the following measures.
 | Disruption cost         | Cost under disrupted conditions compared with a defined baseline                             | Financial impact of disruption |
 | Cost variability        | Variation in total cost across scenarios                                                     | Financial uncertainty          |
 | CVaR                    | Expected cost in the worst tail of the cost distribution, under a specified confidence level | Exposure to severe outcomes    |
------------------------------------------------------------------------------------------------------------------------------------------------------------
 The exact definition of each KPI, its units, and its aggregation method will be documented in the evaluation phase.
 
 ## 8. Expected Business Value

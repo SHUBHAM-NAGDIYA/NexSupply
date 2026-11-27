@@ -38,16 +38,14 @@ Added:
 Both regular warehouses remain open in the recovery model.
 
 ## 4. Baseline vs Recovery
----------------------------------------------------
 |          Metric         |  Baseline |  Recovery |
----------------------------------------------------
+|---|---|---|
 | Expected cost           | 496880.12 | 474907.23 |
 | Average service level   | 91.68%    | 99.57%    |
 | Average shortage        | 269.37    | 16.72     |
 | Maximum shortage        | 3164      | 1664      |
 | Zero-shortage scenarios | 334       | 468       |
 | Zero-service scenarios  | 3         | 0         |
----------------------------------------------------
 
 Expected cost reduction: 4.42%.
 
@@ -70,14 +68,12 @@ Confidence level: 95%.
 Number of scenarios: 500.
 
 Worst-tail observations: 25.
-------------------------------------------
 |     Metric    |  Baseline  | Recovery  |
-------------------------------------------
+|---|---|---|
 | Expected cost | 496880.12  | 474907.23 |
 | 95% VaR       | 713308.37  | 599635.50 |
 | 95% CVaR      | 842375.92  | 692505.11 |
 | Maximum cost  | 1073886.70 | 970043.55 |
-------------------------------------------
 
 CVaR reduction: 17.79%.
 
