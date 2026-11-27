@@ -25,7 +25,10 @@ def calculate_var_cvar(costs, confidence=0.95):
     var = float(np.quantile(costs, confidence))
 
     # Empirical upper-tail CVaR.
-    tail_count = max(1, int(np.ceil((1 - confidence) * len(costs))))
+    tail_count = max(
+    1,
+    int(np.ceil((1 - confidence) * len(costs) - 1e-12))
+    )
     cvar = float(np.sort(costs)[-tail_count:].mean())
 
     return var, cvar

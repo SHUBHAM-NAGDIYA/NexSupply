@@ -13,7 +13,7 @@ from app.api.schemas.schemas import (
     OptimizationRunResponse,
     ScenarioPageResponse,
 )
-from SupplyChainOptimizer.app.api.services.optimization_service import execute_optimization
+from app.api.services.optimization_service import execute_optimization
 
 router = APIRouter(
     prefix="/api/v1/optimizations",
