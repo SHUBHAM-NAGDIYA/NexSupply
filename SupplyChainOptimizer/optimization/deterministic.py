@@ -215,7 +215,7 @@ def solve_model(model):
     if not solver.available():
         raise RuntimeError("HiGHS solver is not available.")
 
-    results = solver.solve(model, tee=True)
+    results = solver.solve(model, tee=False)
 
     if results.solver.termination_condition != pyo.TerminationCondition.optimal:
         raise RuntimeError(

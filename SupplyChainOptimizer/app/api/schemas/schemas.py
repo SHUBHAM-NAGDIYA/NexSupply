@@ -55,3 +55,10 @@ class ScenarioPageResponse(BaseModel):
     offset: int
     limit: int
     items: list[ScenarioResponse]
+
+
+class OptimizationRunPageResponse(BaseModel):
+    total: int
+    offset: int
+    limit: int
+    items: list[OptimizationRunResponse]

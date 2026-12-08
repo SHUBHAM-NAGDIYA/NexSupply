@@ -337,7 +337,7 @@ def solve_model(model):
 
     results = solver.solve(
         model,
-        tee=True
+        tee=False
     )
 
     model.results = results

@@ -1,5 +1,6 @@
 
 from datetime import datetime
+from threading import Lock
 
 import numpy as np
 import pyomo.environ as pyo
@@ -13,6 +14,8 @@ from app.db.models import (
 
 from optimization import deterministic, stochastic, recovery
 
+
+SOLVER_LOCK = Lock()
 
 def calculate_var_cvar(costs, confidence=0.95):
     """Calculate VaR and CVaR using the empirical scenario cost distribution."""
@@ -70,7 +73,8 @@ def execute_optimization(run_id: int):
             data = deterministic.load_data()
             model = deterministic.build_model(data)
 
-            results = deterministic.solve_model(model)
+            with SOLVER_LOCK:
+                results = deterministic.solve_model(model)
 
             if results.solver.termination_condition != pyo.TerminationCondition.optimal:
                 raise RuntimeError("Deterministic optimization did not reach optimality.")
@@ -99,7 +103,8 @@ def execute_optimization(run_id: int):
             data = stochastic.prepare_data(raw_data)
 
             model = stochastic.build_model(data)
-            results = stochastic.solve_model(model)
+            with SOLVER_LOCK:
+                    results = stochastic.solve_model(model)
 
             if results.solver.termination_condition != pyo.TerminationCondition.optimal:
                 raise RuntimeError(
@@ -200,7 +205,8 @@ def execute_optimization(run_id: int):
             for warehouse in data["W"]:
                 model.z[warehouse].fix(1)
 
-            results = recovery.solve_recovery_model(model, tee=False)
+            with SOLVER_LOCK:
+                results = recovery.solve_recovery_model(model, tee=False)
 
             if results.solver.termination_condition != pyo.TerminationCondition.optimal:
                 raise RuntimeError(

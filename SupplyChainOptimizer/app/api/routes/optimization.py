@@ -1,19 +1,26 @@
 
 from typing import Generator
+from datetime import datetime
 
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.db.connection import SessionLocal
-from app.db.models import OptimizationRun, OptimizationResult, ScenarioResult
+from app.db.models import (
+    OptimizationRun,
+    OptimizationResult,
+    ScenarioResult,
+)
 from app.api.schemas.schemas import (
     OptimizationCreateRequest,
     OptimizationDetailResponse,
     OptimizationRunResponse,
+    OptimizationRunPageResponse,
     ScenarioPageResponse,
 )
-from app.api.services.optimization_service import execute_optimization
+from app.workers.launcher import launch_optimization_worker
+
 
 router = APIRouter(
     prefix="/api/v1/optimizations",
@@ -36,7 +43,6 @@ def get_db() -> Generator[Session, None, None]:
 )
 def create_optimization(
     request: OptimizationCreateRequest,
-    background_tasks: BackgroundTasks,
     db: Session = Depends(get_db),
 ):
     run_name = request.run_name.strip()
@@ -57,9 +63,49 @@ def create_optimization(
     db.commit()
     db.refresh(run)
 
-    background_tasks.add_task(execute_optimization, run.id)
+    try:
+        launch_optimization_worker(run.id)
+
+    except Exception as exc:
+        run.status = "FAILED"
+        run.completed_at = datetime.now()
+        run.error_message = f"Worker launch failed: {str(exc)}"[:2000]
+        db.commit()
+
+        raise HTTPException(
+            status_code=500,
+            detail="Failed to launch optimization worker.",
+        )
 
     return run
+
+
+@router.get("", response_model=OptimizationRunPageResponse)
+def get_optimization_runs(
+    offset: int = Query(default=0, ge=0),
+    limit: int = Query(default=20, ge=1, le=100),
+    db: Session = Depends(get_db),
+):
+    total = db.scalar(
+        select(func.count(OptimizationRun.id))
+    ) or 0
+
+    runs = db.scalars(
+        select(OptimizationRun)
+        .order_by(
+            OptimizationRun.created_at.desc(),
+            OptimizationRun.id.desc(),
+        )
+        .offset(offset)
+        .limit(limit)
+    ).all()
+
+    return {
+        "total": total,
+        "offset": offset,
+        "limit": limit,
+        "items": runs,
+    }
 
 
 @router.get("/{run_id}", response_model=OptimizationDetailResponse)

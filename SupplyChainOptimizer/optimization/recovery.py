@@ -463,8 +463,8 @@ def validate_solution(model, data, metrics, tolerance=1e-4):
     for name, error in errors.items():
         print(f"{name}: {'PASS' if error <= tolerance else 'FAIL'} | max error: {error:.8f}")
 
-    print(f"Solver objective:        ₹{solver_objective:,.2f}")
-    print(f"Reconstructed objective: ₹{reconstructed:,.2f}")
+    print(f"Solver objective:        INR{solver_objective:,.2f}")
+    print(f"Reconstructed objective: INR{reconstructed:,.2f}")
 
     passed = all(error <= tolerance for error in errors.values())
     print("OVERALL VALIDATION:", "PASSED" if passed else "FAILED")
